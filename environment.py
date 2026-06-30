@@ -191,7 +191,13 @@ class LightsOutEnv(EnvironmentMultiTurn):
 
     def _feedback_for_board(self, board) -> str:
         if self.prompt_style == "answer_copy":
-            return "Board after your moves:\n" f"{board_to_text(board)}\n\n" f"ANSWER: {format_move(solve_board(board)[0])}"
+            return (
+                "Board after your previous move:\n"
+                f"{board_to_text(board)}\n\n"
+                "The latest correct next action is given after ANSWER. Ignore earlier MOVE lines. "
+                "Reply with exactly this latest ANSWER line and nothing else.\n\n"
+                f"ANSWER: {format_move(solve_board(board)[0])}"
+            )
         if self.prompt_style == "hinted":
             return (
                 "Board after your moves:\n"
